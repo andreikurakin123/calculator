@@ -1,6 +1,6 @@
 #include "calculator/Calculator.h"
 #include "calculator/PluginManager.h"
-#include "ui/Console.h"
+#include "terminal/Console.h"
 #include <iostream>
 #include <filesystem>
 

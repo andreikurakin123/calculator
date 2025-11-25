@@ -51,7 +51,6 @@ void PluginManager::loadPlugins(const std::string& path) {
 
         int arity = arity_ptr();
 
-        // Получаем указатель на функцию после определения арности
 #ifdef _WIN32
     void* raw_func = (void*)GetProcAddress((HINSTANCE)handle, "plugin_function");
     auto name_ptr = (name_fn_t)GetProcAddress((HINSTANCE)handle, "plugin_name");
@@ -82,7 +81,6 @@ void PluginManager::loadPlugins(const std::string& path) {
         p.handle = handle;
         p.arity = arity;
 
-        // Имя функции — из экспортируемого символа plugin_name(), а не из имени файла
         const char* cname = name_ptr();
         if (!cname || std::string(cname).empty()) {
             std::cerr << "Invalid plugin (empty plugin_name): " << file << "\n";
@@ -95,7 +93,6 @@ void PluginManager::loadPlugins(const std::string& path) {
         }
         p.name = std::string(cname);
 
-        // Обёртка для std::function с корректной сигнатурой
         if (arity == 1) {
             auto f1 = reinterpret_cast<func1_t>(raw_func);
             p.func = [f1, arity](std::vector<double> args) -> double {
@@ -138,7 +135,7 @@ void PluginManager::unloadAll() {
 std::map<std::string, Plugin> PluginManager::getFunctions() const {
     std::map<std::string, Plugin> funcs;
     for (size_t i = 0; i < loaded.size(); ++i) {
-        // Регистрируем под осмысленным именем (sin, cos, sqrt, ...)
+
         funcs[loaded[i].name] = loaded[i];
     }
     return funcs;
