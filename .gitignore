@@ -1,14 +1,12 @@
-# CMake build dirs
+
 build*/
 
-# Typical CMake artifacts
 CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake
 Makefile
 install_manifest.txt
 
-# Object and intermediate files
 *.o
 *.obj
 *.lo
@@ -16,27 +14,21 @@ install_manifest.txt
 *.a
 *.lib
 
-# Executables
 *.exe
 *.out
 
-# Shared libraries (plugins and others)
 *.so
 *.dylib
 *.dll
 
-# Dependency files
 *.d
 
-# Logs / temp
 *.log
 *.tmp
 
-# OS junk
 .DS_Store
 Thumbs.db
 
-# Editor swaps
 *.swp
 *.swo
 
