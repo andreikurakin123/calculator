@@ -1,40 +1,35 @@
-
-## Структура проекта
-
 ```text
 .
-├── CMakeLists.txt          
-├── README.md               
-├── plugins/                
-│   ├── CMakeLists.txt      
-│   ├── funccos.cpp         
-│   ├── funcdeg.cpp        
-│   ├── funcln.cpp         
-│   ├── funcpow.cpp         
-│   ├── funcsin.cpp         
-│   ├── funcsqrt.cpp        
-│   └── functan.cpp         
-└── src/                    
-    ├── CMakeLists.txt      
-    ├── main.cpp            
-    ├── calculator/         
-    │   ├── Calculator.h/cpp      
-    │   ├── Interpreter.h/cpp     
-    │   ├── Parser.h/cpp          
-    │   └── PluginManager.h/cpp   
+├── CMakeLists.txt          # Основной файл конфигурации CMake
+├── README.md               # Документация
+├── plugins/                # Исходный код плагинов (операций)
+│   ├── CMakeLists.txt
+│   ├── funcadd.cpp         # Сложение (+)
+│   ├── funcsub.cpp         # Вычитание (-)
+│   ├── funcmul.cpp         # Умножение (*)
+│   ├── funcdiv.cpp         # Деление (/)
+│   ├── funcpow.cpp         # Возведение в степень (^)
+│   └── ...                 # Тригонометрия и другие функции
+└── src/                    # Исходный код приложения
+    ├── CMakeLists.txt
+    ├── main.cpp            # Точка входа
+    ├── calculator/         # Ядро калькулятора
+    │   ├── Calculator/     # Управление функциями
+    │   ├── Interpreter/    # Вычисление RPN
+    │   ├── Parser/         # Парсинг выражений
+    │   └── PluginManager/  # Загрузка DLL/dylib/so
     └── terminal/           
-        └── Console.h/cpp        
 ```
 
 ## Сборка и запуск
 
 ### Предварительные требования
-*   C++ компилятор (Clang, GCC, MSVC) с поддержкой C++17
-*   CMake 3.10+
+*   C++ компилятор с поддержкой C++17
+*   CMake 3.10 или выше
 
-### Инструкция (macOS / Linux)
+### Сборка (macOS / Linux)
 
-1.  Создайте папку для сборки:
+1.  Создайте папку для сборки и перейдите в нее:
     ```bash
     mkdir -p build && cd build
     ```
@@ -44,23 +39,32 @@
     ```
 3.  Соберите проект:
     ```bash
-    cmake --build .
-    ```
-4.  Запустите калькулятор:
-    ```bash
-    ./src/calc
+    make
     ```
 
-### Инструкция (Windows)
+### Запуск (macOS / Linux)
 
-1.  Откройте папку проекта в Visual Studio или используйте командную строку.
-2.  ```cmd
+После успешной сборки исполняемый файл и плагины будут находиться в папке `build/bin`.
+
+```bash
+./bin/calc
+```
+
+### Сборка и запуск (Windows)
+
+1.  Создайте папку `build` и перейдите в нее:
+    ```cmd
     mkdir build
     cd build
+    ```
+2.  Выполните команды:
+    ```cmd
     cmake ..
     cmake --build . --config Release
     ```
-3.  Запустите:
+3.  Запустите приложение:
     ```cmd
-    .\src\Release\calc.exe
+    .\bin\Release\calc.exe
     ```
+    *(Путь может отличаться в зависимости от генератора CMake, проверьте папку `bin`)*
+
