@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "*.dbclient-js": "javascript",
+        "*.m": "matlab",
+        "*.py": "python",
+        "algorithm": "cpp"
+    }
+}
