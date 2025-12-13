@@ -1,13 +1,19 @@
 #include <cmath>
 
-extern "C" double plugin_function(double x) {
+#ifdef _WIN32
+#define EXPORT __declspec(dllexport)
+#else
+#define EXPORT
+#endif
+
+extern "C" EXPORT double plugin_function(double x) {
     return std::tan(x);
 }
 
-extern "C" int plugin_arity() {
+extern "C" EXPORT int plugin_arity() {
     return 1;
 }
 
-extern "C" const char* plugin_name() {
+extern "C" EXPORT const char* plugin_name() {
     return "tan";
 }

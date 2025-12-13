@@ -1,5 +1,5 @@
 #pragma once
-#include "../calculator/Calculator.h"
+#include "../calculator/Calculator/Calculator.h"
 #include <string>
 
 class ConsoleInterface {

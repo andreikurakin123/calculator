@@ -1,11 +1,14 @@
 file(GLOB_RECURSE SRC_FILES
     calculator/*.cpp
-    ui/*.cpp
     terminal/*.cpp
     main.cpp
 )
 
 add_executable(calc ${SRC_FILES})
+
+set_target_properties(calc PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
+)
 
 target_include_directories(calc PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
