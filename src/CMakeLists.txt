@@ -1,5 +1,8 @@
-file(GLOB_RECURSE SRC_FILES
-    calculator/*.cpp
+file(GLOB SRC_FILES
+    calculator/Calculator/*.cpp
+    calculator/Interpreter/*.cpp
+    calculator/Parser/*.cpp
+    calculator/PluginManager/*.cpp
     terminal/*.cpp
     main.cpp
 )

@@ -4,8 +4,6 @@ set(PLUGIN_SOURCES
     functan.cpp
     funcln.cpp
     funcpow.cpp
-    funcsqrt.cpp
-    funcdeg.cpp
     funcadd.cpp
     funcsub.cpp
     funcmul.cpp
